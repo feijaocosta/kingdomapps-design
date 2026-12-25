@@ -1,6 +1,6 @@
 {
   "name": "@kingdomapps/design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design system do Kingdom Apps: cores, letras, ícones e componentes compartilhados pelos apps.",
   "license": "UNLICENSED",
   "private": true,
@@ -8,6 +8,8 @@
   "exports": {
     ".": "./dist/ka.css",
     "./ka.css": "./dist/ka.css",
+    "./ka.js": "./dist/ka.js",
+    "./interface.svg": "./dist/interface.svg",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./src/tokens.json",
     "./icones/*": "./dist/icones/*",
@@ -15,5 +17,5 @@
     "./fontes/*": "./dist/fontes/*"
   },
   "files": ["dist", "src/tokens.json"],
-  "scripts": { "build": "node scripts/build.mjs", "test": "node scripts/test.mjs" }
+  "scripts": { "build": "node scripts/build.mjs && node docs/guia.mjs", "test": "node scripts/test.mjs" }
 }

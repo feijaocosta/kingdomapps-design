@@ -6,16 +6,21 @@ Fonte única de cores, letras, ícones e componentes dos apps Kingdom Apps.
 
 **Têm identidade própria:** Letris, Bíblia lida por elas e Kingdom Kids. O Mastery é um projeto externo.
 
+## Documentação
+
+Abra `docs/index.html`. É um arquivo só, funciona sem internet e traz fundamentos, componentes, telas prontas e código.
+
 ## Usar em um app
 
 Funciona com React, Laravel, PHP puro ou HTML, porque é só CSS e SVG.
 
 ```sh
-npm install github:DONO/kingdomapps-design#semver:^0.1.0
+npm install github:DONO/kingdomapps-design#semver:^0.2.0
 ```
 
 ```js
 import '@kingdomapps/design/ka.css'
+import '@kingdomapps/design/ka.js' // só para janelas, abas e recados
 ```
 
 ```html
@@ -37,13 +42,13 @@ Para usar só as cores e letras, sem os componentes, importe `tokens.css`.
 
 ## Alterar
 
-1. Edite `src/tokens.json`, `src/componentes.css` ou `src/icones.mjs`. Nunca edite `dist/`.
-2. Rode `npm run build`, `npm test` e `node docs/guia.mjs`.
-3. Suba a versão no `package.json` e crie a tag (`v0.1.1`).
+1. Edite `src/tokens.json`, `src/componentes.css`, `src/icones.mjs` ou `src/interface.mjs`. Nunca edite `dist/`.
+2. Rode `npm run build` (gera `dist/` e a documentação) e `npm test`.
+3. Suba a versão no `package.json` e crie a tag (`v0.2.1`).
 
 | Mudança | Versão | Como chega aos apps |
 |---|---|---|
-| Ajuste de cor, espaço ou ícone | 0.1.x | Atualização automática |
+| Ajuste de cor, espaço ou ícone | 0.2.x | Automática, depois de ligada em cada app |
 | Componente novo ou mudança que pode quebrar tela | 0.x.0 | Revisar app por app |
 
 Os testes conferem o contraste das cores, se cada app tem ícone e se o CSS evita recursos que não abrem em iPhone antigo.

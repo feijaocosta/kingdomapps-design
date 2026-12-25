@@ -1,4 +1,4 @@
-/* Kingdom Apps design v0.1.0. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
+/* Kingdom Apps design v0.2.0. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
 @font-face{font-family:"Manrope";src:url(fontes/manrope-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Inter";src:url(fontes/inter-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root {
@@ -14,6 +14,7 @@
   --ka-texto-2: #4A4466;
   --ka-linha: #DEDAEA;
   --ka-superficie: #FFFFFF;
+  --ka-borda: #8A849F;
   --ka-sucesso: #1B6B3A;
   --ka-sucesso-fundo: #E6F4EA;
   --ka-alerta: #7A4B00;
@@ -32,6 +33,18 @@
   --ka-raio-m: 16px;
   --ka-raio-g: 20px;
   --ka-raio-pilula: 999px;
+  --ka-letra-display: 40px;
+  --ka-letra-titulo-1: 32px;
+  --ka-letra-titulo-2: 24px;
+  --ka-letra-titulo-3: 19px;
+  --ka-letra-texto: 16px;
+  --ka-letra-apoio: 14px;
+  --ka-sombra-1: 0 1px 3px rgba(22,18,43,.14);
+  --ka-sombra-2: 0 6px 18px -6px rgba(22,18,43,.24);
+  --ka-sombra-3: 0 20px 48px -12px rgba(22,18,43,.38);
+  --ka-tempo-rapido: 120ms;
+  --ka-tempo-medio: 200ms;
+  --ka-tempo-lento: 320ms;
   --ka-fonte-titulo: "Manrope", system-ui, -apple-system, sans-serif;
   --ka-fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ka-g-fundo: #2B1E5C;

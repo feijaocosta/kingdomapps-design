@@ -15,6 +15,9 @@ ${vars(t.neutros)}
 ${vars(t.avisos)}
 ${vars(t.espaco,'espaco-')}
 ${vars(t.raio,'raio-')}
+${vars(t.letra,'letra-')}
+${vars(t.sombra,'sombra-')}
+${vars(t.tempo,'tempo-')}
   --ka-fonte-titulo: "Manrope", system-ui, -apple-system, sans-serif;
   --ka-fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 ${grupo(t.grupos.ministerio)}
@@ -40,4 +43,7 @@ for(const [id,a] of Object.entries(t.apps)){
   w(raiz+`dist/icones/fundo/${id}.svg`,svg(`<rect width="100" height="100" rx="23" fill="${g.fundo}"/><g transform="translate(15 15) scale(.7)">${des(neg)}</g>`))
   w(raiz+`dist/icones/claro/${id}.svg`,svg(des(pos))); w(raiz+`dist/icones/escuro/${id}.svg`,svg(des(neg)))
 }
+import interfaceIcones from '../src/interface.mjs'
+w(raiz+'dist/interface.svg',`<svg xmlns="http://www.w3.org/2000/svg" style="display:none">${Object.entries(interfaceIcones).map(([k,d])=>`<symbol id="ka-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="${d}"/></symbol>`).join('')}</svg>\n`)
+cpSync(raiz+'src/ka.js',raiz+'dist/ka.js')
 console.log('ok',Object.keys(t.apps).length,'apps')

@@ -1,22 +1,31 @@
-// Gera docs/index.html, a vitrine visual do sistema.
-import {readFileSync as r,writeFileSync as w} from 'node:fs'
-const raiz=new URL('..',import.meta.url).pathname,t=JSON.parse(r(raiz+'src/tokens.json','utf8'))
-const ap=g=>Object.entries(t.apps).filter(([,a])=>a.grupo===g)
-const G=Object.entries(t.grupos)
-const tela=(id,corpo)=>`<div class="ka tela" data-ka-app="${id}"><div class="ka-topo"><span class="ka-app"><img src="../dist/icones/escuro/${id}.svg" alt=""><span><span class="ka-app-nome">${t.apps[id].nome}</span><span class="ka-app-casa">Kingdom Apps</span></span></span></div><div class="c">${corpo}</div></div>`
-w(raiz+'docs/index.html',`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Kingdom Apps: design system</title><link rel="stylesheet" href="../dist/ka.css"><style>
-body{margin:0;background:#fff;font-family:var(--ka-fonte-texto);color:var(--ka-texto)}section{max-width:1080px;margin:auto;padding:56px 60px;box-sizing:border-box}
-h1,h2{font-family:var(--ka-fonte-titulo);letter-spacing:-.02em;line-height:1.12;color:var(--ka-indigo);margin:0}h1{font-size:60px}h2{font-size:44px;margin-bottom:28px}.p{font-size:26px;line-height:1.45;color:var(--ka-texto-2)}
-.capa{background:var(--ka-indigo);max-width:none}.capa>div{max-width:960px;margin:auto}.capa h1{color:#fff;margin-top:44px}.capa .p{color:var(--ka-lavanda);margin:18px 0 0}
-.g{border-radius:24px;overflow:hidden;margin-bottom:24px;color:#fff}.g>div{padding:26px 30px}.g b{font:800 34px var(--ka-fonte-titulo)}.cores{display:grid;grid-template-columns:repeat(4,1fr);font-size:22px;padding:0!important}.cores span{padding:18px 30px}
-.ic{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-bottom:38px}.ic div{text-align:center;font-weight:600;font-size:20px;line-height:1.2}.ic img{width:100%;margin-bottom:10px;display:block}.ic+*{margin-top:0}#p2{margin-top:2px}h3{font:800 28px var(--ka-fonte-titulo);margin:0 0 16px}
-.telas{display:grid;grid-template-columns:1fr 1fr;gap:28px;zoom:1.0}.tela{border-radius:28px;overflow:hidden;border:1px solid var(--ka-linha)}.c{padding:22px}.c>*{margin-bottom:14px!important}.c>:last-child{margin-bottom:0!important}</style>
-<section class="capa" id="p1"><div><img src="../dist/logo/horizontal-negativo.svg" width="560" alt="Kingdom Apps"><h1>Uma casa, quatro grupos</h1><p class="p">O ouro e as facetas do símbolo aparecem em todos os apps. A cor do fundo diz a que grupo cada um pertence.</p></div></section>
-<section id="p2"><h2>Cores por grupo</h2>${G.map(([id,g])=>`<div class="g" style="background:${g.fundo}"><div><b>${g.nome}</b><br><span style="font-size:24px">${ap(id).map(([,a])=>a.nome).join(', ')}</span></div><div class="cores"><span style="background:${g.fundo}">${g.fundo}</span><span style="background:${g.principal}">${g.principal}</span><span style="background:${g.suave};color:${g.fundo}">${g.suave}</span><span style="background:${g.palida};color:${g.fundo}">${g.palida}</span></div></div>`).join('')}</section>
-<section id="p3"><h2>Um ícone por app</h2>${G.map(([id,g])=>`<h3 style="color:${g.principal}">${g.nome}</h3><div class="ic">${ap(id).map(([a,x])=>`<div><img src="../dist/icones/fundo/${a}.svg" alt="">${x.nome}</div>`).join('')}</div>`).join('')}</section>
-<section id="p4"><h2>Os mesmos componentes em cada grupo</h2><div class="telas">
-${tela('semear','<h4 class="ka-titulo ka-titulo-2">Nova campanha</h4><label class="ka-rotulo" for="n">Nome da campanha</label><input class="ka-entrada" id="n" value="Missões 2027"><div class="ka-aviso ka-aviso-sucesso">Campanha salva.</div><a class="ka-botao">Publicar campanha</a>')}
-${tela('biblos','<h4 class="ka-titulo ka-titulo-2">Meus livros</h4><div class="ka-cartao"><h5 class="ka-titulo ka-titulo-3">Você educa de acordo com o que adora</h5><p class="ka-apoio" style="margin:4px 0 14px">Filipe Fontes</p><span class="ka-etiqueta">educação</span><span class="ka-etiqueta">adoração</span></div><a class="ka-botao">Adicionar grifo</a>')}
-${tela('cardapio','<h4 class="ka-titulo ka-titulo-2">Editar item</h4><label class="ka-rotulo" for="i">Nome do item</label><input class="ka-entrada" id="i" value="Pizza margherita"><div class="ka-aviso ka-aviso-alerta">Este item está sem foto.</div><a class="ka-botao">Salvar item</a>')}
-${tela('qrcode','<h4 class="ka-titulo ka-titulo-2">Novo QR Code</h4><label class="ka-rotulo" for="q">Link</label><input class="ka-entrada" id="q" value="https://kingdomapps.net"><a class="ka-botao" style="margin-right:8px">Gerar QR Code</a><a class="ka-botao ka-botao-linha">Limpar</a>')}
-</div></section></html>`)
+// Gera docs/index.html: a documentação completa em um arquivo só, que abre sem internet.
+import { readFileSync as r, writeFileSync as w } from 'node:fs'
+import nomes from '../src/interface.mjs'
+import paginas from './paginas.mjs'
+const raiz = new URL('..', import.meta.url).pathname, l = f => r(raiz + f, 'utf8')
+const t = JSON.parse(l('src/tokens.json')), v = JSON.parse(l('package.json')).version
+const b64 = f => r(raiz + f).toString('base64'), svg = f => 'data:image/svg+xml;base64,' + b64(f)
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] }
+const con = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05) }
+const i = n => `<svg class="ka-i" aria-hidden="true"><use xlink:href="#ka-${n}"></use></svg>`
+const app = (v, id) => svg(`dist/icones/${v}/${id}.svg`), logo = (n, alt) => `<img src="${svg(`dist/logo/${n}.svg`)}" alt="${alt}">`
+const P = paginas({ t, i, app, logo, con, interfaceNomes: Object.keys(nomes) })
+const secoes = [...new Set(P.map(p => p.sec))]
+const css = l('dist/ka.css').replace(/url\(fontes\/([^)]+)\)/g, (_, f) => `url(data:font/woff2;base64,${b64('dist/fontes/' + f)})`)
+const repr = { ministerio: 'semear', leitura: 'biblos', negocios: 'vitrine', criar: 'quadro' }
+const icones = Object.fromEntries(Object.entries(repr).map(([g, a]) => [g, { nome: t.apps[a].nome, fundo: app('fundo', a), claro: app('claro', a), escuro: app('escuro', a) }]))
+const inicio = `<section class="pg" id="inicio"><div class="capa">${logo('horizontal-negativo', 'Kingdom Apps')}<h1>Design system</h1><p>Uma casa, quatro grupos, quinze apps. Tudo o que é preciso para desenhar e construir qualquer um deles.</p></div>
+<div class="in">${secoes.map(s => `<h2>${s}</h2><div class="cartas">${P.filter(p => p.sec === s).map(p => `<a class="ka-cartao" href="#${p.id}"><b class="ka-titulo ka-titulo-3">${p.nome}</b><span>${p.frase.split(/(?<=\.) /)[0]}</span></a>`).join('')}</div>`).join('')}</div></section>`
+w(raiz + 'docs/index.html', `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kingdom Apps: design system</title><link rel="icon" href="${svg('dist/logo/avatar.svg')}">
+<style>${css}</style><style>${l('docs/guia.css')}</style></head>
+<body class="ka" data-ka-grupo="ministerio">${l('dist/interface.svg')}
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra"><button type="button" class="ka-botao-icone" id="abre" aria-label="Abrir índice" aria-expanded="false" aria-controls="indice">${i('menu')}</button><a class="casa" href="#inicio">${logo('simbolo', '')}<span>Design system</span></a>
+<label class="troca"><span>Ver exemplos em</span><select id="grupo">${Object.entries(t.grupos).map(([k, g]) => `<option value="${k}">${g.nome}</option>`).join('')}</select></label></header>
+<nav id="indice" aria-label="Índice"><label class="so" for="busca">Buscar no índice</label><input class="ka-entrada" id="busca" type="search" placeholder="Buscar">
+${secoes.map(s => `<div class="sec"><p>${s}</p>${P.filter(p => p.sec === s).map(p => `<a href="#${p.id}">${p.nome}</a>`).join('')}</div>`).join('')}<p id="nada" hidden>Nada com esse nome.</p><p class="ver">Versão ${v}</p></nav>
+<main id="conteudo" tabindex="-1">${inicio}
+${P.map((p, n) => `<section class="pg" id="${p.id}"><div class="in"><p class="trilha">${p.sec}</p><h1>${p.nome}</h1><p class="frase">${p.frase}</p>${p.corpo}<div class="viz">${n ? `<a href="#${P[n - 1].id}"><span>Anterior</span>${P[n - 1].nome}</a>` : '<i></i>'}${P[n + 1] ? `<a href="#${P[n + 1].id}"><span>Próxima</span>${P[n + 1].nome}</a>` : ''}</div></div></section>`).join('\n')}</main>
+<script>${l('dist/ka.js')}</script><script>var KA_ICONES=${JSON.stringify(icones)};${l('docs/guia.js')}</script></body></html>`)
+console.log('documentação:', P.length, 'páginas')
