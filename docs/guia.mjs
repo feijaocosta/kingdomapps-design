@@ -21,7 +21,7 @@ w(raiz + 'docs/index.html', `<!doctype html>
 <style>${css}</style><style>${l('docs/guia.css')}</style></head>
 <body class="ka" data-ka-grupo="ministerio">${l('dist/interface.svg')}
 <a class="pula" href="#conteudo">Pular para o conteúdo</a>
-<header class="barra"><button type="button" class="ka-botao-icone" id="abre" aria-label="Abrir índice" aria-expanded="false" aria-controls="indice">${i('menu')}</button><a class="casa" href="#inicio">${logo('simbolo', '')}<span>Design system</span></a>
+<header class="barra"><button type="button" class="ka-botao-icone" id="abre" aria-label="Abrir índice" aria-expanded="false" aria-controls="indice">${i('menu')}</button><a class="casa" href="#inicio" aria-label="Design system, início">${logo('simbolo', '')}<span>Design system</span></a>
 <label class="troca"><span>Ver exemplos em</span><select id="grupo">${Object.entries(t.grupos).map(([k, g]) => `<option value="${k}">${g.nome}</option>`).join('')}</select></label></header>
 <nav id="indice" aria-label="Índice"><label class="so" for="busca">Buscar no índice</label><input class="ka-entrada" id="busca" type="search" placeholder="Buscar">
 ${secoes.map(s => `<div class="sec"><p>${s}</p>${P.filter(p => p.sec === s).map(p => `<a href="#${p.id}">${p.nome}</a>`).join('')}</div>`).join('')}<p id="nada" hidden>Nada com esse nome.</p><p class="ver">Versão ${v}</p></nav>
