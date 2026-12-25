@@ -1,4 +1,5 @@
 import {readFileSync as r,writeFileSync as w,mkdirSync,rmSync,cpSync} from 'node:fs'
+import {papeis,extras} from '../src/papeis.mjs'
 import icones from '../src/icones.mjs'
 const raiz=new URL('..',import.meta.url).pathname
 const t=JSON.parse(r(raiz+'src/tokens.json','utf8')),v=JSON.parse(r(raiz+'package.json','utf8')).version
@@ -6,13 +7,12 @@ rmSync(raiz+'dist',{recursive:true,force:true}); for(const p of ['fundo','claro'
 cpSync(raiz+'assets/logo',raiz+'dist/logo',{recursive:true}); cpSync(raiz+'assets/fonts',raiz+'dist/fontes',{recursive:true})
 const vars=(o,p='')=>Object.entries(o).map(([k,x])=>`  --ka-${p}${k}: ${x};`).join('\n')
 const grupo=g=>['fundo','principal','suave','palida'].map(k=>`  --ka-g-${k}: ${g[k]};`).join('\n')
+const corpo=(id,tema)=>{const p=papeis(t,id,tema);return `  color-scheme: ${tema==='claro'?'light':'dark'};\n`+grupo(t.grupos[id])+'\n'+vars(p)+'\n'+vars(extras(p,tema))}
 let css=`/* Kingdom Apps design v${v}. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
 @font-face{font-family:"Manrope";src:url(fontes/manrope-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Inter";src:url(fontes/inter-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root {
 ${vars(t.marca)}
-${vars(t.neutros)}
-${vars(t.avisos)}
 ${vars(t.espaco,'espaco-')}
 ${vars(t.raio,'raio-')}
 ${vars(t.letra,'letra-')}
@@ -20,13 +20,16 @@ ${vars(t.sombra,'sombra-')}
 ${vars(t.tempo,'tempo-')}
   --ka-fonte-titulo: "Manrope", system-ui, -apple-system, sans-serif;
   --ka-fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-${grupo(t.grupos.ministerio)}
+${corpo('ministerio','claro')}
 }
 `
-for(const [id,g] of Object.entries(t.grupos)){
-  const apps=Object.entries(t.apps).filter(([,a])=>a.grupo===id).map(([a])=>`[data-ka-app="${a}"]`)
-  css+=`[data-ka-grupo="${id}"],\n${apps.join(',\n')} {\n${grupo(g)}\n}\n`
-}
+const alvos=id=>[`[data-ka-grupo="${id}"]`,...Object.entries(t.apps).filter(([,a])=>a.grupo===id).map(([a])=>`[data-ka-app="${a}"]`)]
+const com=(tema,id,dentro)=>alvos(id).flatMap(s=>dentro?[`[data-ka-tema="${tema}"]${s}`,`[data-ka-tema="${tema}"] ${s}`]:[`[data-ka-tema="${tema}"]${s}`]).join(',\n')
+const ids=Object.keys(t.grupos)
+for(const id of ids)css+=`${alvos(id).join(',\n')} {\n${corpo(id,'claro')}\n}\n`
+const escuro=tema=>`[data-ka-tema="${tema}"] {\n${corpo('ministerio','escuro')}\n}\n`+ids.map(id=>`${com(tema,id,true)} {\n${corpo(id,'escuro')}\n}\n`).join('')
+css+=escuro('escuro')+`@media (prefers-color-scheme: dark) {\n${escuro('auto')}}\n`
+css+=ids.map(id=>`${com('claro',id,false)} {\n${corpo(id,'claro')}\n}\n`).join('')
 w(raiz+'dist/tokens.css',css); w(raiz+'dist/ka.css',css+r(raiz+'src/componentes.css','utf8'))
 // recolhe um polígono convexo em d unidades
 export function recolher(txt,d){

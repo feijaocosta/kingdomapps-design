@@ -1,4 +1,4 @@
-/* Kingdom Apps design v0.2.0. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
+/* Kingdom Apps design v0.3.0. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
 @font-face{font-family:"Manrope";src:url(fontes/manrope-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Inter";src:url(fontes/inter-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root {
@@ -10,17 +10,6 @@
   --ka-noite: #16122B;
   --ka-lavanda: #C9C3DB;
   --ka-nevoa: #F5F3FA;
-  --ka-texto: #16122B;
-  --ka-texto-2: #4A4466;
-  --ka-linha: #DEDAEA;
-  --ka-superficie: #FFFFFF;
-  --ka-borda: #8A849F;
-  --ka-sucesso: #1B6B3A;
-  --ka-sucesso-fundo: #E6F4EA;
-  --ka-alerta: #7A4B00;
-  --ka-alerta-fundo: #FFF3D9;
-  --ka-erro: #A3221B;
-  --ka-erro-fundo: #FDEBE9;
   --ka-espaco-1: 4px;
   --ka-espaco-2: 8px;
   --ka-espaco-3: 12px;
@@ -47,10 +36,40 @@
   --ka-tempo-lento: 320ms;
   --ka-fonte-titulo: "Manrope", system-ui, -apple-system, sans-serif;
   --ka-fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
   --ka-g-fundo: #2B1E5C;
   --ka-g-principal: #4B3C8F;
   --ka-g-suave: #C9C3DB;
   --ka-g-palida: #F5F3FA;
+  --ka-pagina: #F5F3FA;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #2B1E5C;
+  --ka-topo: #2B1E5C;
+  --ka-acao: #4B3C8F;
+  --ka-acao-forte: #2B1E5C;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #C9C3DB;
+  --ka-suave-texto: #2B1E5C;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
 }
 [data-ka-grupo="ministerio"],
 [data-ka-app="semear"],
@@ -59,35 +78,744 @@
 [data-ka-app="escriba"],
 [data-ka-app="atalaia"],
 [data-ka-app="sentinelas"] {
+  color-scheme: light;
   --ka-g-fundo: #2B1E5C;
   --ka-g-principal: #4B3C8F;
   --ka-g-suave: #C9C3DB;
   --ka-g-palida: #F5F3FA;
+  --ka-pagina: #F5F3FA;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #2B1E5C;
+  --ka-topo: #2B1E5C;
+  --ka-acao: #4B3C8F;
+  --ka-acao-forte: #2B1E5C;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #C9C3DB;
+  --ka-suave-texto: #2B1E5C;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
 }
 [data-ka-grupo="leitura"],
 [data-ka-app="biblos"],
 [data-ka-app="ahavah"],
 [data-ka-app="bereia"] {
+  color-scheme: light;
   --ka-g-fundo: #0E3F2F;
   --ka-g-principal: #1D7554;
   --ka-g-suave: #B9D9CB;
   --ka-g-palida: #F0F7F3;
+  --ka-pagina: #F0F7F3;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #0E3F2F;
+  --ka-topo: #0E3F2F;
+  --ka-acao: #1D7554;
+  --ka-acao-forte: #0E3F2F;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #B9D9CB;
+  --ka-suave-texto: #0E3F2F;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
 }
 [data-ka-grupo="negocios"],
 [data-ka-app="vitrine"],
 [data-ka-app="kerux"],
 [data-ka-app="cantina"],
 [data-ka-app="cardapio"] {
+  color-scheme: light;
   --ka-g-fundo: #0A3A52;
   --ka-g-principal: #11698E;
   --ka-g-suave: #B4D3E0;
   --ka-g-palida: #EFF6F9;
+  --ka-pagina: #EFF6F9;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #0A3A52;
+  --ka-topo: #0A3A52;
+  --ka-acao: #11698E;
+  --ka-acao-forte: #0A3A52;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #B4D3E0;
+  --ka-suave-texto: #0A3A52;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
 }
 [data-ka-grupo="criar"],
 [data-ka-app="quadro"],
 [data-ka-app="qrcode"] {
+  color-scheme: light;
   --ka-g-fundo: #5E1B33;
   --ka-g-principal: #A8345C;
   --ka-g-suave: #E8C1CF;
   --ka-g-palida: #FBF1F4;
+  --ka-pagina: #FBF1F4;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #5E1B33;
+  --ka-topo: #5E1B33;
+  --ka-acao: #A8345C;
+  --ka-acao-forte: #5E1B33;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #E8C1CF;
+  --ka-suave-texto: #5E1B33;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-tema="escuro"] {
+  color-scheme: dark;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #130F24;
+  --ka-cartao: #1E1838;
+  --ka-linha: #362E58;
+  --ka-borda: #8F86B5;
+  --ka-texto: #F1EEFA;
+  --ka-texto-2: #BDB5D6;
+  --ka-titulo: #E4DEFA;
+  --ka-acao: #B9ABF5;
+  --ka-acao-forte: #D0C6FA;
+  --ka-acao-texto: #1B1240;
+  --ka-suave: #3B3069;
+  --ka-suave-texto: #E0D9FB;
+  --ka-campo: #130F24;
+  --ka-neutro: #362E58;
+  --ka-topo: #2B1E5C;
+  --ka-recado: #F1EEFA;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1240' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BDB5D6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="escuro"][data-ka-grupo="ministerio"],
+[data-ka-tema="escuro"] [data-ka-grupo="ministerio"],
+[data-ka-tema="escuro"][data-ka-app="semear"],
+[data-ka-tema="escuro"] [data-ka-app="semear"],
+[data-ka-tema="escuro"][data-ka-app="rsvp"],
+[data-ka-tema="escuro"] [data-ka-app="rsvp"],
+[data-ka-tema="escuro"][data-ka-app="selecta"],
+[data-ka-tema="escuro"] [data-ka-app="selecta"],
+[data-ka-tema="escuro"][data-ka-app="escriba"],
+[data-ka-tema="escuro"] [data-ka-app="escriba"],
+[data-ka-tema="escuro"][data-ka-app="atalaia"],
+[data-ka-tema="escuro"] [data-ka-app="atalaia"],
+[data-ka-tema="escuro"][data-ka-app="sentinelas"],
+[data-ka-tema="escuro"] [data-ka-app="sentinelas"] {
+  color-scheme: dark;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #130F24;
+  --ka-cartao: #1E1838;
+  --ka-linha: #362E58;
+  --ka-borda: #8F86B5;
+  --ka-texto: #F1EEFA;
+  --ka-texto-2: #BDB5D6;
+  --ka-titulo: #E4DEFA;
+  --ka-acao: #B9ABF5;
+  --ka-acao-forte: #D0C6FA;
+  --ka-acao-texto: #1B1240;
+  --ka-suave: #3B3069;
+  --ka-suave-texto: #E0D9FB;
+  --ka-campo: #130F24;
+  --ka-neutro: #362E58;
+  --ka-topo: #2B1E5C;
+  --ka-recado: #F1EEFA;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1240' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BDB5D6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="escuro"][data-ka-grupo="leitura"],
+[data-ka-tema="escuro"] [data-ka-grupo="leitura"],
+[data-ka-tema="escuro"][data-ka-app="biblos"],
+[data-ka-tema="escuro"] [data-ka-app="biblos"],
+[data-ka-tema="escuro"][data-ka-app="ahavah"],
+[data-ka-tema="escuro"] [data-ka-app="ahavah"],
+[data-ka-tema="escuro"][data-ka-app="bereia"],
+[data-ka-tema="escuro"] [data-ka-app="bereia"] {
+  color-scheme: dark;
+  --ka-g-fundo: #0E3F2F;
+  --ka-g-principal: #1D7554;
+  --ka-g-suave: #B9D9CB;
+  --ka-g-palida: #F0F7F3;
+  --ka-pagina: #0B1613;
+  --ka-cartao: #13231D;
+  --ka-linha: #274137;
+  --ka-borda: #7C9C8E;
+  --ka-texto: #EBF5F0;
+  --ka-texto-2: #A9C4B8;
+  --ka-titulo: #CDEBDD;
+  --ka-acao: #7FD0AC;
+  --ka-acao-forte: #A3E0C5;
+  --ka-acao-texto: #06261A;
+  --ka-suave: #1F4A39;
+  --ka-suave-texto: #CDEBDD;
+  --ka-campo: #0B1613;
+  --ka-neutro: #274137;
+  --ka-topo: #0E3F2F;
+  --ka-recado: #EBF5F0;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306261A' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9C4B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="escuro"][data-ka-grupo="negocios"],
+[data-ka-tema="escuro"] [data-ka-grupo="negocios"],
+[data-ka-tema="escuro"][data-ka-app="vitrine"],
+[data-ka-tema="escuro"] [data-ka-app="vitrine"],
+[data-ka-tema="escuro"][data-ka-app="kerux"],
+[data-ka-tema="escuro"] [data-ka-app="kerux"],
+[data-ka-tema="escuro"][data-ka-app="cantina"],
+[data-ka-tema="escuro"] [data-ka-app="cantina"],
+[data-ka-tema="escuro"][data-ka-app="cardapio"],
+[data-ka-tema="escuro"] [data-ka-app="cardapio"] {
+  color-scheme: dark;
+  --ka-g-fundo: #0A3A52;
+  --ka-g-principal: #11698E;
+  --ka-g-suave: #B4D3E0;
+  --ka-g-palida: #EFF6F9;
+  --ka-pagina: #0A151C;
+  --ka-cartao: #11222D;
+  --ka-linha: #24404F;
+  --ka-borda: #7898A8;
+  --ka-texto: #E9F3F8;
+  --ka-texto-2: #A6C0CD;
+  --ka-titulo: #CBE6F3;
+  --ka-acao: #7CC6E8;
+  --ka-acao-forte: #A3D9F2;
+  --ka-acao-texto: #04222F;
+  --ka-suave: #174459;
+  --ka-suave-texto: #CBE6F3;
+  --ka-campo: #0A151C;
+  --ka-neutro: #24404F;
+  --ka-topo: #0A3A52;
+  --ka-recado: #E9F3F8;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304222F' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A6C0CD' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="escuro"][data-ka-grupo="criar"],
+[data-ka-tema="escuro"] [data-ka-grupo="criar"],
+[data-ka-tema="escuro"][data-ka-app="quadro"],
+[data-ka-tema="escuro"] [data-ka-app="quadro"],
+[data-ka-tema="escuro"][data-ka-app="qrcode"],
+[data-ka-tema="escuro"] [data-ka-app="qrcode"] {
+  color-scheme: dark;
+  --ka-g-fundo: #5E1B33;
+  --ka-g-principal: #A8345C;
+  --ka-g-suave: #E8C1CF;
+  --ka-g-palida: #FBF1F4;
+  --ka-pagina: #1A0D13;
+  --ka-cartao: #291620;
+  --ka-linha: #4A2C39;
+  --ka-borda: #A98493;
+  --ka-texto: #F9EDF1;
+  --ka-texto-2: #D0B0BC;
+  --ka-titulo: #F7D3DF;
+  --ka-acao: #F0A0BC;
+  --ka-acao-forte: #F7BFD2;
+  --ka-acao-texto: #3A0A1C;
+  --ka-suave: #5A2438;
+  --ka-suave-texto: #F9D7E2;
+  --ka-campo: #1A0D13;
+  --ka-neutro: #4A2C39;
+  --ka-topo: #5E1B33;
+  --ka-recado: #F9EDF1;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A0A1C' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D0B0BC' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+@media (prefers-color-scheme: dark) {
+[data-ka-tema="auto"] {
+  color-scheme: dark;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #130F24;
+  --ka-cartao: #1E1838;
+  --ka-linha: #362E58;
+  --ka-borda: #8F86B5;
+  --ka-texto: #F1EEFA;
+  --ka-texto-2: #BDB5D6;
+  --ka-titulo: #E4DEFA;
+  --ka-acao: #B9ABF5;
+  --ka-acao-forte: #D0C6FA;
+  --ka-acao-texto: #1B1240;
+  --ka-suave: #3B3069;
+  --ka-suave-texto: #E0D9FB;
+  --ka-campo: #130F24;
+  --ka-neutro: #362E58;
+  --ka-topo: #2B1E5C;
+  --ka-recado: #F1EEFA;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1240' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BDB5D6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="auto"][data-ka-grupo="ministerio"],
+[data-ka-tema="auto"] [data-ka-grupo="ministerio"],
+[data-ka-tema="auto"][data-ka-app="semear"],
+[data-ka-tema="auto"] [data-ka-app="semear"],
+[data-ka-tema="auto"][data-ka-app="rsvp"],
+[data-ka-tema="auto"] [data-ka-app="rsvp"],
+[data-ka-tema="auto"][data-ka-app="selecta"],
+[data-ka-tema="auto"] [data-ka-app="selecta"],
+[data-ka-tema="auto"][data-ka-app="escriba"],
+[data-ka-tema="auto"] [data-ka-app="escriba"],
+[data-ka-tema="auto"][data-ka-app="atalaia"],
+[data-ka-tema="auto"] [data-ka-app="atalaia"],
+[data-ka-tema="auto"][data-ka-app="sentinelas"],
+[data-ka-tema="auto"] [data-ka-app="sentinelas"] {
+  color-scheme: dark;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #130F24;
+  --ka-cartao: #1E1838;
+  --ka-linha: #362E58;
+  --ka-borda: #8F86B5;
+  --ka-texto: #F1EEFA;
+  --ka-texto-2: #BDB5D6;
+  --ka-titulo: #E4DEFA;
+  --ka-acao: #B9ABF5;
+  --ka-acao-forte: #D0C6FA;
+  --ka-acao-texto: #1B1240;
+  --ka-suave: #3B3069;
+  --ka-suave-texto: #E0D9FB;
+  --ka-campo: #130F24;
+  --ka-neutro: #362E58;
+  --ka-topo: #2B1E5C;
+  --ka-recado: #F1EEFA;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1240' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BDB5D6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="auto"][data-ka-grupo="leitura"],
+[data-ka-tema="auto"] [data-ka-grupo="leitura"],
+[data-ka-tema="auto"][data-ka-app="biblos"],
+[data-ka-tema="auto"] [data-ka-app="biblos"],
+[data-ka-tema="auto"][data-ka-app="ahavah"],
+[data-ka-tema="auto"] [data-ka-app="ahavah"],
+[data-ka-tema="auto"][data-ka-app="bereia"],
+[data-ka-tema="auto"] [data-ka-app="bereia"] {
+  color-scheme: dark;
+  --ka-g-fundo: #0E3F2F;
+  --ka-g-principal: #1D7554;
+  --ka-g-suave: #B9D9CB;
+  --ka-g-palida: #F0F7F3;
+  --ka-pagina: #0B1613;
+  --ka-cartao: #13231D;
+  --ka-linha: #274137;
+  --ka-borda: #7C9C8E;
+  --ka-texto: #EBF5F0;
+  --ka-texto-2: #A9C4B8;
+  --ka-titulo: #CDEBDD;
+  --ka-acao: #7FD0AC;
+  --ka-acao-forte: #A3E0C5;
+  --ka-acao-texto: #06261A;
+  --ka-suave: #1F4A39;
+  --ka-suave-texto: #CDEBDD;
+  --ka-campo: #0B1613;
+  --ka-neutro: #274137;
+  --ka-topo: #0E3F2F;
+  --ka-recado: #EBF5F0;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306261A' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9C4B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="auto"][data-ka-grupo="negocios"],
+[data-ka-tema="auto"] [data-ka-grupo="negocios"],
+[data-ka-tema="auto"][data-ka-app="vitrine"],
+[data-ka-tema="auto"] [data-ka-app="vitrine"],
+[data-ka-tema="auto"][data-ka-app="kerux"],
+[data-ka-tema="auto"] [data-ka-app="kerux"],
+[data-ka-tema="auto"][data-ka-app="cantina"],
+[data-ka-tema="auto"] [data-ka-app="cantina"],
+[data-ka-tema="auto"][data-ka-app="cardapio"],
+[data-ka-tema="auto"] [data-ka-app="cardapio"] {
+  color-scheme: dark;
+  --ka-g-fundo: #0A3A52;
+  --ka-g-principal: #11698E;
+  --ka-g-suave: #B4D3E0;
+  --ka-g-palida: #EFF6F9;
+  --ka-pagina: #0A151C;
+  --ka-cartao: #11222D;
+  --ka-linha: #24404F;
+  --ka-borda: #7898A8;
+  --ka-texto: #E9F3F8;
+  --ka-texto-2: #A6C0CD;
+  --ka-titulo: #CBE6F3;
+  --ka-acao: #7CC6E8;
+  --ka-acao-forte: #A3D9F2;
+  --ka-acao-texto: #04222F;
+  --ka-suave: #174459;
+  --ka-suave-texto: #CBE6F3;
+  --ka-campo: #0A151C;
+  --ka-neutro: #24404F;
+  --ka-topo: #0A3A52;
+  --ka-recado: #E9F3F8;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304222F' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A6C0CD' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+[data-ka-tema="auto"][data-ka-grupo="criar"],
+[data-ka-tema="auto"] [data-ka-grupo="criar"],
+[data-ka-tema="auto"][data-ka-app="quadro"],
+[data-ka-tema="auto"] [data-ka-app="quadro"],
+[data-ka-tema="auto"][data-ka-app="qrcode"],
+[data-ka-tema="auto"] [data-ka-app="qrcode"] {
+  color-scheme: dark;
+  --ka-g-fundo: #5E1B33;
+  --ka-g-principal: #A8345C;
+  --ka-g-suave: #E8C1CF;
+  --ka-g-palida: #FBF1F4;
+  --ka-pagina: #1A0D13;
+  --ka-cartao: #291620;
+  --ka-linha: #4A2C39;
+  --ka-borda: #A98493;
+  --ka-texto: #F9EDF1;
+  --ka-texto-2: #D0B0BC;
+  --ka-titulo: #F7D3DF;
+  --ka-acao: #F0A0BC;
+  --ka-acao-forte: #F7BFD2;
+  --ka-acao-texto: #3A0A1C;
+  --ka-suave: #5A2438;
+  --ka-suave-texto: #F9D7E2;
+  --ka-campo: #1A0D13;
+  --ka-neutro: #4A2C39;
+  --ka-topo: #5E1B33;
+  --ka-recado: #F9EDF1;
+  --ka-recado-texto: #16122B;
+  --ka-sucesso: #8ADBA6;
+  --ka-sucesso-fundo: #14301F;
+  --ka-alerta: #F5C66B;
+  --ka-alerta-fundo: #3A2A0C;
+  --ka-erro: #FFA8A0;
+  --ka-erro-fundo: #451813;
+  --ka-perigo: #C0362C;
+  --ka-perigo-forte: #A3221B;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A0A1C' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D0B0BC' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: none;
+  --ka-ver-escuro: inline-block;
+}
+}
+[data-ka-tema="claro"][data-ka-grupo="ministerio"],
+[data-ka-tema="claro"][data-ka-app="semear"],
+[data-ka-tema="claro"][data-ka-app="rsvp"],
+[data-ka-tema="claro"][data-ka-app="selecta"],
+[data-ka-tema="claro"][data-ka-app="escriba"],
+[data-ka-tema="claro"][data-ka-app="atalaia"],
+[data-ka-tema="claro"][data-ka-app="sentinelas"] {
+  color-scheme: light;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+  --ka-pagina: #F5F3FA;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #2B1E5C;
+  --ka-topo: #2B1E5C;
+  --ka-acao: #4B3C8F;
+  --ka-acao-forte: #2B1E5C;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #C9C3DB;
+  --ka-suave-texto: #2B1E5C;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-tema="claro"][data-ka-grupo="leitura"],
+[data-ka-tema="claro"][data-ka-app="biblos"],
+[data-ka-tema="claro"][data-ka-app="ahavah"],
+[data-ka-tema="claro"][data-ka-app="bereia"] {
+  color-scheme: light;
+  --ka-g-fundo: #0E3F2F;
+  --ka-g-principal: #1D7554;
+  --ka-g-suave: #B9D9CB;
+  --ka-g-palida: #F0F7F3;
+  --ka-pagina: #F0F7F3;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #0E3F2F;
+  --ka-topo: #0E3F2F;
+  --ka-acao: #1D7554;
+  --ka-acao-forte: #0E3F2F;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #B9D9CB;
+  --ka-suave-texto: #0E3F2F;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-tema="claro"][data-ka-grupo="negocios"],
+[data-ka-tema="claro"][data-ka-app="vitrine"],
+[data-ka-tema="claro"][data-ka-app="kerux"],
+[data-ka-tema="claro"][data-ka-app="cantina"],
+[data-ka-tema="claro"][data-ka-app="cardapio"] {
+  color-scheme: light;
+  --ka-g-fundo: #0A3A52;
+  --ka-g-principal: #11698E;
+  --ka-g-suave: #B4D3E0;
+  --ka-g-palida: #EFF6F9;
+  --ka-pagina: #EFF6F9;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #0A3A52;
+  --ka-topo: #0A3A52;
+  --ka-acao: #11698E;
+  --ka-acao-forte: #0A3A52;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #B4D3E0;
+  --ka-suave-texto: #0A3A52;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
+}
+[data-ka-tema="claro"][data-ka-grupo="criar"],
+[data-ka-tema="claro"][data-ka-app="quadro"],
+[data-ka-tema="claro"][data-ka-app="qrcode"] {
+  color-scheme: light;
+  --ka-g-fundo: #5E1B33;
+  --ka-g-principal: #A8345C;
+  --ka-g-suave: #E8C1CF;
+  --ka-g-palida: #FBF1F4;
+  --ka-pagina: #FBF1F4;
+  --ka-cartao: #FFFFFF;
+  --ka-campo: #FFFFFF;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-borda: #8A849F;
+  --ka-neutro: #ECE9F2;
+  --ka-titulo: #5E1B33;
+  --ka-topo: #5E1B33;
+  --ka-acao: #A8345C;
+  --ka-acao-forte: #5E1B33;
+  --ka-acao-texto: #FFFFFF;
+  --ka-suave: #E8C1CF;
+  --ka-suave-texto: #5E1B33;
+  --ka-recado: #16122B;
+  --ka-recado-texto: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-perigo: #A3221B;
+  --ka-perigo-forte: #7C1812;
+  --ka-certo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --ka-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A4466' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --ka-ver-claro: inline-block;
+  --ka-ver-escuro: none;
 }
