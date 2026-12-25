@@ -1,0 +1,80 @@
+/* Kingdom Apps design v0.1.0. Gerado por scripts/build.mjs: edite src/, não este arquivo. */
+@font-face{font-family:"Manrope";src:url(fontes/manrope-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url(fontes/inter-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root {
+  --ka-indigo: #2B1E5C;
+  --ka-indigo-2: #4B3C8F;
+  --ka-ouro: #E8B04B;
+  --ka-ouro-2: #F3CD7E;
+  --ka-damasco: #FF9F6E;
+  --ka-noite: #16122B;
+  --ka-lavanda: #C9C3DB;
+  --ka-nevoa: #F5F3FA;
+  --ka-texto: #16122B;
+  --ka-texto-2: #4A4466;
+  --ka-linha: #DEDAEA;
+  --ka-superficie: #FFFFFF;
+  --ka-sucesso: #1B6B3A;
+  --ka-sucesso-fundo: #E6F4EA;
+  --ka-alerta: #7A4B00;
+  --ka-alerta-fundo: #FFF3D9;
+  --ka-erro: #A3221B;
+  --ka-erro-fundo: #FDEBE9;
+  --ka-espaco-1: 4px;
+  --ka-espaco-2: 8px;
+  --ka-espaco-3: 12px;
+  --ka-espaco-4: 16px;
+  --ka-espaco-5: 24px;
+  --ka-espaco-6: 32px;
+  --ka-espaco-7: 48px;
+  --ka-espaco-8: 72px;
+  --ka-raio-p: 10px;
+  --ka-raio-m: 16px;
+  --ka-raio-g: 20px;
+  --ka-raio-pilula: 999px;
+  --ka-fonte-titulo: "Manrope", system-ui, -apple-system, sans-serif;
+  --ka-fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+}
+[data-ka-grupo="ministerio"],
+[data-ka-app="semear"],
+[data-ka-app="rsvp"],
+[data-ka-app="selecta"],
+[data-ka-app="escriba"],
+[data-ka-app="atalaia"],
+[data-ka-app="sentinelas"] {
+  --ka-g-fundo: #2B1E5C;
+  --ka-g-principal: #4B3C8F;
+  --ka-g-suave: #C9C3DB;
+  --ka-g-palida: #F5F3FA;
+}
+[data-ka-grupo="leitura"],
+[data-ka-app="biblos"],
+[data-ka-app="ahavah"],
+[data-ka-app="bereia"] {
+  --ka-g-fundo: #0E3F2F;
+  --ka-g-principal: #1D7554;
+  --ka-g-suave: #B9D9CB;
+  --ka-g-palida: #F0F7F3;
+}
+[data-ka-grupo="negocios"],
+[data-ka-app="vitrine"],
+[data-ka-app="kerux"],
+[data-ka-app="cantina"],
+[data-ka-app="cardapio"] {
+  --ka-g-fundo: #0A3A52;
+  --ka-g-principal: #11698E;
+  --ka-g-suave: #B4D3E0;
+  --ka-g-palida: #EFF6F9;
+}
+[data-ka-grupo="criar"],
+[data-ka-app="quadro"],
+[data-ka-app="qrcode"] {
+  --ka-g-fundo: #5E1B33;
+  --ka-g-principal: #A8345C;
+  --ka-g-suave: #E8C1CF;
+  --ka-g-palida: #FBF1F4;
+}

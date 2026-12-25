@@ -1,0 +1,30 @@
+/* Componentes. Sem gap em flex, color-mix, :is ou inset: precisa abrir em iPhone antigo. */
+.ka{font-family:var(--ka-fonte-texto);font-size:16px;line-height:1.6;color:var(--ka-texto);background:var(--ka-g-palida);-webkit-font-smoothing:antialiased}
+.ka *,.ka *::before,.ka *::after{box-sizing:border-box}
+.ka-titulo{font-family:var(--ka-fonte-titulo);font-weight:800;line-height:1.14;letter-spacing:-.02em;color:var(--ka-g-fundo);margin:0}
+.ka-titulo-1{font-size:32px}.ka-titulo-2{font-size:24px}.ka-titulo-3{font-size:19px}
+.ka-apoio{color:var(--ka-texto-2);margin:0}
+
+.ka-topo{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;min-height:64px;padding:12px 20px;background:var(--ka-g-fundo);color:#fff}
+.ka-app{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;text-decoration:none;color:inherit}
+.ka-app img{width:44px;height:44px;margin-right:12px;display:block}
+.ka-app-nome{display:block;font-family:var(--ka-fonte-titulo);font-weight:800;font-size:21px;line-height:1.1;letter-spacing:-.02em}
+.ka-app-casa{display:block;font-size:13px;line-height:1.3;opacity:.85}
+
+.ka-botao{display:inline-block;min-height:48px;padding:13px 22px;border:2px solid transparent;border-radius:var(--ka-raio-pilula);font:700 16px/1.25 var(--ka-fonte-texto);text-align:center;text-decoration:none;cursor:pointer;background:var(--ka-g-principal);color:#fff}
+.ka-botao:hover{background:var(--ka-g-fundo)}
+.ka-botao-ouro{background:var(--ka-ouro);color:var(--ka-noite)}
+.ka-botao-ouro:hover{background:var(--ka-ouro-2)}
+.ka-botao-linha{background:transparent;border-color:var(--ka-g-principal);color:var(--ka-g-principal)}
+.ka-botao-linha:hover{background:var(--ka-g-palida)}
+.ka-botao[disabled]{opacity:.5;cursor:not-allowed}
+.ka-botao:focus,.ka-entrada:focus{outline:3px solid var(--ka-ouro);outline-offset:2px}
+
+.ka-cartao{background:var(--ka-superficie);border:1px solid var(--ka-linha);border-radius:var(--ka-raio-g);padding:20px}
+.ka-etiqueta{display:inline-block;padding:4px 12px;margin:0 6px 6px 0;border-radius:var(--ka-raio-pilula);background:var(--ka-g-suave);color:var(--ka-g-fundo);font-size:14px;font-weight:600}
+.ka-rotulo{display:block;margin-bottom:6px;font-weight:600;font-size:15px}
+.ka-entrada{display:block;width:100%;min-height:48px;padding:11px 14px;border:1.5px solid #8A849F;border-radius:var(--ka-raio-p);background:#fff;color:var(--ka-texto);font:400 16px/1.4 var(--ka-fonte-texto)}
+.ka-aviso{padding:12px 16px;border-radius:var(--ka-raio-p);font-weight:500}
+.ka-aviso-sucesso{background:var(--ka-sucesso-fundo);color:var(--ka-sucesso)}
+.ka-aviso-alerta{background:var(--ka-alerta-fundo);color:var(--ka-alerta)}
+.ka-aviso-erro{background:var(--ka-erro-fundo);color:var(--ka-erro)}
