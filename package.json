@@ -1,6 +1,6 @@
 {
   "name": "@kingdomapps/design",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Design system do Kingdom Apps: cores, letras, ícones e componentes compartilhados pelos apps.",
   "license": "UNLICENSED",
   "private": true,
@@ -9,6 +9,7 @@
     ".": "./dist/ka.css",
     "./ka.css": "./dist/ka.css",
     "./ka.js": "./dist/ka.js",
+    "./analytics.js": "./dist/analytics.js",
     "./interface.svg": "./dist/interface.svg",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./src/tokens.json",

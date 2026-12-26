@@ -17,4 +17,7 @@ par(t.marca.noite,t.marca.ouro,'botão ouro')
 for(const [id,a] of Object.entries(t.apps)){ok(t.grupos[a.grupo],id+' sem grupo');for(const p of ['fundo','claro','escuro'])ok(e(raiz+`dist/icones/${p}/${id}.svg`)&&!/NaN|Infinity/.test(r(raiz+`dist/icones/${p}/${id}.svg`,'utf8')),id+' ícone '+p)}
 const css=r(raiz+'dist/ka.css','utf8').replace(/\/\*[\s\S]*?\*\//g,'')
 for(const x of [/color-mix/,/[^-]gap:/,/:is\(/,/[^-]inset:/,/oklch/,/aspect-ratio/])ok(!x.test(css),'recurso novo demais: '+x)
+const ga=r(raiz+'src/analytics.js','utf8')
+for(const f of ['dist/analytics.js','docs/analytics.js'])ok(r(raiz+f,'utf8')===ga,f+' diferente de src')
+for(const x of [/=>/,/\b(let|const)\b/,/`/,/innerHTML/,/setAttribute\('style/])ok(!x.test(ga),'analytics.js: recurso novo demais ou inseguro '+x)
 console.log(ruim?ruim+' falhas':'tudo certo');process.exit(ruim?1:0)

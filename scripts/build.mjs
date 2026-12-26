@@ -49,4 +49,6 @@ for(const [id,a] of Object.entries(t.apps)){
 import interfaceIcones from '../src/interface.mjs'
 w(raiz+'dist/interface.svg',`<svg xmlns="http://www.w3.org/2000/svg" style="display:none">${Object.entries(interfaceIcones).map(([k,d])=>`<symbol id="ka-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="${d}"/></symbol>`).join('')}</svg>\n`)
 cpSync(raiz+'src/ka.js',raiz+'dist/ka.js')
+// O mesmo arquivo vai no pacote e em https://id.kingdomapps.net/analytics.js
+cpSync(raiz+'src/analytics.js',raiz+'dist/analytics.js'); cpSync(raiz+'src/analytics.js',raiz+'docs/analytics.js')
 console.log('ok',Object.keys(t.apps).length,'apps')

@@ -35,6 +35,29 @@ import '@kingdomapps/design/ka.js' // só para janelas, abas e recados
 
 Para usar só as cores e letras, sem os componentes, importe `tokens.css`.
 
+## Google Analytics e aviso de cookies
+
+Um arquivo só, `analytics.js`, para todos os apps. Ele mostra o aviso e só carrega o Google depois do "Aceitar". A escolha vale para todos os endereços de `kingdomapps.net`.
+
+Sem npm:
+
+```html
+<script src="https://id.kingdomapps.net/analytics.js" data-app="semear" defer></script>
+```
+
+Com o pacote, copie `@kingdomapps/design/analytics.js` para o app e use a mesma tag.
+
+| Na tag | Para quê |
+|---|---|
+| `data-app` | Nome do app nos relatórios |
+| `data-ga` | Outro ID do Analytics. Sem ele, só liga em `kingdomapps.net`, na propriedade Kingdomapps Sites |
+| `data-politica` | Outra política de privacidade |
+
+- Contar uma ação: `kaAnalytics.evento('qr_criado', { tamanho: 300 })`. Nunca mande nome, e-mail, telefone, link digitado ou valor de doação.
+- Reabrir o aviso: qualquer botão com `data-ka-cookies`.
+- O endereço da página vai sem os parâmetros, menos os `utm_`.
+- **Não coloque em telas com dados de pessoas:** convites, painéis, doações e pagamentos.
+
 ## Regras
 
 - Nos apps, use os papéis (`--ka-pagina`, `--ka-cartao`, `--ka-texto`, `--ka-acao`…) e nunca o código da cor. É isso que faz o modo escuro funcionar.
